@@ -1,0 +1,34 @@
+"components": "ELECTRICAL SYSTEM",
+"summary": "The vehicle's center touchscreen display registers phantom (\"ghost\") touches and changes screens, audio sources and settings on its own, without any driver input, including while the vehicle is being driven. It interrupts navigation and phone functions and becomes unresponsive to actual touch commands. The malfunction is worse when the cabin is hot. The driver must look away from the road to see what the system is doing and correct it, which is a significant distraction.  The defect began in the summer of 2026 and continues to occur. Resets did not resolve it. On XXX, an authorized Honda dealer (Hendrick Honda of [XXX]) confirmed the malfunction and stated it is a known defect tracked under Honda Tech Line Summary Article ATS 31549 (2018–2022 Accord). The diagnosis is documented in the technician's video and in the written inspection report the dealer provided. The dealer advised that no fix is currently available, that Honda has directed dealers not to replace the display unit, and that the supplier is still investigating the root cause.  I am reporting this defect so that it is documented, and I ask that my vehicle be included in any investigation, service campaign, or remedy program established for this condition. INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)"
+
+
+
+"odiNumber": 11777479, S
+"manufacturer": "Honda (American Honda Motor Co.)",S
+"crash": false,S
+"fire": false,S
+"numberOfInjuries": 0,
+"numberOfDeaths": 0,
+"dateOfIncident": "08/01/2026",
+"dateComplaintFiled": "11/12/2026",
+"vin": "1HGCV1F3XLA",
+"components": "ELECTRICAL SYSTEM",
+"summary": "The vehicle's center touchscreen display registers phantom (\"ghost\") touches and changes screens, audio sources and settings on its own, without any driver input, including while the vehicle is being driven. It interrupts navigation and phone functions and becomes unresponsive to actual touch commands. The malfunction is worse when the cabin is hot. The driver must look away from the road to see what the system is doing and correct it, which is a significant distraction.  The defect began in the summer of 2026 and continues to occur. Resets did not resolve it. On XXX, an authorized Honda dealer (Hendrick Honda of [XXX]) confirmed the malfunction and stated it is a known defect tracked under Honda Tech Line Summary Article ATS 31549 (2018–2022 Accord). The diagnosis is documented in the technician's video and in the written inspection report the dealer provided. The dealer advised that no fix is currently available, that Honda has directed dealers not to replace the display unit, and that the supplier is still investigating the root cause.  I am reporting this defect so that it is documented, and I ask that my vehicle be included in any investigation, service campaign, or remedy program established for this condition. INFORMATION REDACTED PURSUANT TO THE FREEDOM OF INFORMATION ACT (FOIA), 5 U.S.C. 552(B)(6)",
+"products": [
+{
+    "type": "Vehicle",
+    "productYear": "2020",
+    "productMake": "HONDA",
+    "productModel": "ACCORD",
+    "manufacturer": "Honda (American Honda Motor Co.)"
+}
+]
+
+
+
+
+"components": "ELECTRICAL SYSTEM,UNKNOWN OR OTHER,VISIBILITY/WIPER", UnStructured 
+
+
+
+Lecture1.5: saved complaints to JSON
