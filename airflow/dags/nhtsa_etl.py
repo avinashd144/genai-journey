@@ -9,7 +9,6 @@ from airflow.sdk import dag, task
 sys.path.insert(0, '/opt/airflow/project')  # the project folder docker-compose mounts
 
 
-
 @dag(
     schedule='@daily',
     start_date=pendulum.datetime(2026, 12, 1, tz='UTC'),
@@ -19,7 +18,6 @@ sys.path.insert(0, '/opt/airflow/project')  # the project folder docker-compose 
     tags=['nhtsa'],
 )
 def nhtsa_etl():
-
 
     @task
     def extract(logical_date=None) -> str:
