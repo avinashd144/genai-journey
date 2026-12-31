@@ -13,7 +13,7 @@ logger = logging.getLogger('etl')
 URL = 'https://static.nhtsa.gov/odi/ffdd/cmpl/COMPLAINTS_RECEIVED_2020-2024.zip'
 RAW_DIR = Path('data/raw')
 CLEAN_DIR = Path('data/clean/complaints')
-
+KNOWN_SYSTEMS_FILE = Path('reference/component_systems.txt')
 
 COLUMNS = [
     'CMPLID', 'ODINO', 'MFR_NAME', 'MAKETXT', 'MODELTXT', 'YEARTXT', 'CRASH',
@@ -97,6 +97,26 @@ def transform(txt_path: Path) -> pd.DataFrame:
     return clean
 
 
+def validate(clean: pd.DataFrame) -> None:
+    """Stop the pipeline if the clean rows break any rule."""
+    known = set(KNOWN_SYSTEMS_FILE.read_text(encoding='utf-8').splitlines())
+    systems = set(clean['COMPDESC'].str.split(':').str[0].str.strip())
+    unknown = sorted(systems - known)
+    if unknown:
+        logger.error('Unknown component systems: %s', unknown)
+    checks = {
+        'row count is 80,000 to 90,000': 80_000 <= len(clean) <= 90_000,
+        'every ODINO is filled in': clean['ODINO'].fillna('').str.strip().ne('').all(),
+        'every LDATE is in 2020-2024': clean['LDATE'].between('2020-01-01', '2024-12-31').all(),
+        'ODINO + COMPDESC is unique': not clean.duplicated(['ODINO', 'COMPDESC']).any(),
+        'every component system is known': not unknown,
+    }
+    failed = [name for name, passed in checks.items() if not passed]
+    if failed:
+        raise ValueError(f'Data checks failed: {failed}')
+    logger.info('All %d data checks passed', len(checks))
+
+
 def load(clean: pd.DataFrame) -> None:
     """Save clean rows as Parquet, one folder per year the complaint was received."""
     out = clean.assign(year=clean['LDATE'].dt.year)
@@ -111,5 +131,6 @@ if __name__ == '__main__':
 
     txt = extract(date.today())
     clean = transform(txt)
+    validate(clean)
     load(clean)
     print(len(pd.read_parquet(CLEAN_DIR)))
