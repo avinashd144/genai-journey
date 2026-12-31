@@ -11,9 +11,10 @@ import requests
 logger = logging.getLogger('etl')
 
 URL = 'https://static.nhtsa.gov/odi/ffdd/cmpl/COMPLAINTS_RECEIVED_2020-2024.zip'
-RAW_DIR = Path('data/raw')
-CLEAN_DIR = Path('data/clean/complaints')
-KNOWN_SYSTEMS_FILE = Path('reference/component_systems.txt')
+BASE_DIR = Path(__file__).resolve().parent
+RAW_DIR = BASE_DIR / 'data' / 'raw'
+CLEAN_DIR = BASE_DIR / 'data' / 'clean' / 'complaints'
+KNOWN_SYSTEMS_FILE = BASE_DIR / 'reference' / 'component_systems.txt'
 
 COLUMNS = [
     'CMPLID', 'ODINO', 'MFR_NAME', 'MAKETXT', 'MODELTXT', 'YEARTXT', 'CRASH',
