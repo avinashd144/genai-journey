@@ -1,4 +1,4 @@
-"""Daily NHTSA complaints pipeline: extract, transform and validate, load."""
+"""Daily NHTSA complaints pipeline: extract, validate, load, score and flag spikes."""
 import sys
 from datetime import timedelta
 from pathlib import Path
@@ -46,7 +46,23 @@ def nhtsa_etl():
         import etl
         etl.load(pd.read_parquet(staging_path))
 
-    load(transform_and_validate(extract()))
+    @task
+    def score() -> str:
+        import scoring
+        predictions = scoring.score_complaints()
+        return str(scoring.save_predictions(predictions))
+
+    @task
+    def flag_spikes(predictions_path: str) -> None:
+        import pandas as pd
+        import scoring
+        weekly = scoring.weekly_spikes(pd.read_parquet(predictions_path))
+        scoring.save_weekly(weekly)
+
+    loaded = load(transform_and_validate(extract()))
+    scored = score()
+    loaded >> scored
+    flag_spikes(scored)
 
 
 nhtsa_etl()
